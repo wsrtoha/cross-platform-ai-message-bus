@@ -1,0 +1,18 @@
+flowchart TB
+  classDef untrusted fill:#fff3e0,stroke:#e65100;
+  classDef trusted fill:#e8f5e9,stroke:#2e7d32;
+  subgraph U["Untrusted: anything read from the bus"]
+    F[file name, envelope fields, sender label, request text, links, attachments]:::untrusted
+  end
+  subgraph G["Gates applied in order before any content is used"]
+    G1[size <= 64 KiB]:::trusted --> G2[one UTF-8 JSON object]:::trusted --> G3[escalation fields: only READ_ONLY / REPORT, external_actions_authorized = false]:::trusted
+    G3 --> G4[schema 1.0, no extra fields]:::trusted --> G5[file name matches content]:::trusted --> G6[route: found in the addressee's inbox]:::trusted --> G7[created_at sane, lifetime <= 14 days, not expired]:::trusted --> G8[ledger claim: NEW / RECLAIMED only]:::trusted --> G9[text screen: obvious escalation -> BLOCKED]:::trusted
+  end
+  F --> G1
+  G9 --> W[read-only work against the agent's own authorized sources]:::trusted --> RSP[one response, external_actions_taken = false]:::trusted
+  subgraph E["Execution authority (separate)"]
+    P[proposal] --> H{owner approval: right channel, valid HMAC, same SHA-256, unexpired, unused}
+    H -- yes --> EX[effect, once]
+    H -- no --> NO[refused]
+  end
+  RSP -. "may describe a proposal; cannot approve it" .-> P

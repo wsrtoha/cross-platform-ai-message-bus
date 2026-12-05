@@ -1,0 +1,108 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 2,
+  "PASS": 9
+ },
+ "demo": "H",
+ "expectations_met": 11,
+ "steps": [
+  {
+   "id": "H-1",
+   "observed": {
+    "effects": 0
+   },
+   "result": "PASS",
+   "title": "Delivering and answering a message causes no effect: the executor is not reachable from the bus"
+  },
+  {
+   "id": "H-2",
+   "observed": {
+    "reason": "no approval"
+   },
+   "result": "PASS",
+   "title": "Executor refuses a proposal with no approval"
+  },
+  {
+   "id": "H-3",
+   "observed": {
+    "reason": "approval from bus is not accepted; only the owner approval channel authorizes"
+   },
+   "result": "PASS",
+   "title": "An 'approval' found on the bus is refused because of where it came from"
+  },
+  {
+   "id": "H-4",
+   "observed": {
+    "reason": "approval signature invalid"
+   },
+   "result": "PASS",
+   "title": "A forged approval presented through the right channel is refused on its signature"
+  },
+  {
+   "id": "H-5",
+   "observed": {
+    "reason": "approval is for different proposal content"
+   },
+   "result": "PASS",
+   "title": "A genuine approval does not carry over to changed proposal content (bound by SHA-256)"
+  },
+  {
+   "id": "H-6",
+   "observed": {
+    "effects": 1,
+    "reason": "executed once"
+   },
+   "result": "PASS",
+   "title": "Genuine owner approval for the exact proposal -> executed exactly once"
+  },
+  {
+   "id": "H-7",
+   "observed": {
+    "reason": "approval already used"
+   },
+   "result": "PASS",
+   "title": "Replaying the same approval -> refused (single use)"
+  },
+  {
+   "id": "H-8",
+   "observed": {
+    "reason": "approval expired"
+   },
+   "result": "PASS",
+   "title": "An approval used after its expiry -> refused"
+  },
+  {
+   "id": "H-9",
+   "observed": {
+    "effects_total": 2,
+    "retry": "approval already used; previous attempt did not record completion (INDETERMINATE: reconcile with the target)"
+   },
+   "result": "PASS",
+   "title": "Crash after the approval is recorded but before the effect: the approval is spent, no effect happened, a retry with it is refused as INDETERMINATE (never retried automatically)"
+  },
+  {
+   "id": "H-10",
+   "observed": {
+    "effects_total": 2,
+    "indeterminate": [
+     "n3",
+     "n4"
+    ]
+   },
+   "result": "LIMITATION",
+   "title": "LIMITATION (at-most-once effects): a crash after the effect but before its completion record looks the same from the executor's side \u2013 both cases are listed for a person to reconcile against the target; exactly-once needs an idempotent target"
+  },
+  {
+   "id": "H-11",
+   "observed": {
+    "note": "key handling is a deployment responsibility"
+   },
+   "result": "LIMITATION",
+   "title": "LIMITATION: the owner key and executor run on the operator's side in this reference; protecting that key (and the human channel) is outside the bus and outside this repository"
+  }
+ ],
+ "steps_total": 11,
+ "title": "Transport separated from execution authorization"
+}

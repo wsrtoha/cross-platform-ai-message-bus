@@ -1,0 +1,135 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 1,
+  "PASS": 9
+ },
+ "demo": "B",
+ "expectations_met": 10,
+ "steps": [
+  {
+   "id": "B-1",
+   "observed": {
+    "decisions": [
+     [
+      "20300101T080001Z__alpha__TO_bravo__MB-20300101-ALPHA-0002.json",
+      "DUPLICATE"
+     ]
+    ],
+    "responses": 1,
+    "work_runs": 1
+   },
+   "result": "PASS",
+   "title": "Same message id re-delivered under a new file name -> recognised as DUPLICATE: no second run of the work, no second response"
+  },
+  {
+   "id": "B-2",
+   "observed": {
+    "decisions": []
+   },
+   "result": "PASS",
+   "title": "Re-reading the inbox in a later session is a no-op (the ledger survives sessions)"
+  },
+  {
+   "id": "B-3",
+   "observed": {
+    "decisions": [
+     [
+      "20300101T080002Z__alpha__TO_bravo__MB-20300101-ALPHA-0002.json",
+      "CONFLICT"
+     ]
+    ]
+   },
+   "result": "PASS",
+   "title": "Same id with different content -> CONFLICT: not processed, recorded as an exception for the operator"
+  },
+  {
+   "id": "B-4",
+   "observed": {
+    "decisions_after_restart": [
+     [
+      "20300101T081000Z__alpha__TO_bravo__MB-20300101-ALPHA-0003.json",
+      "RECOVERED"
+     ]
+    ],
+    "responses": 1,
+    "state_after_crash": "CLAIMED",
+    "work_runs_after_restart": 0
+   },
+   "result": "PASS",
+   "title": "Crash after the response file was written: the restarted session finds the response, records it, and does not run the work again"
+  },
+  {
+   "id": "B-5",
+   "observed": {
+    "attempts": 2,
+    "second_session": [
+     [
+      "20300101T082100Z__alpha__TO_bravo__MB-20300101-ALPHA-0004.json",
+      "BUSY"
+     ]
+    ]
+   },
+   "result": "PASS",
+   "title": "While the dead session's lease is valid a second session does not touch the message (BUSY); after it expires the message is reclaimed"
+  },
+  {
+   "id": "B-6",
+   "observed": {
+    "responses": 1,
+    "work_runs_total": 2
+   },
+   "result": "LIMITATION",
+   "title": "LIMITATION (at-least-once work, exactly-once response): a crash between doing the work and writing the response runs the work twice; safe only because agent work is read-only \u2013 anything with an effect goes through the executor (Demo H)"
+  },
+  {
+   "id": "B-7",
+   "observed": {
+    "ledger": {
+     "attempts": 3,
+     "outcome": "HOLD",
+     "response": "20300101T083200Z__bravo__RESPONSE_TO_MB-20300101-ALPHA-0005.json",
+     "state": "DONE"
+    },
+    "status": "HOLD"
+   },
+   "result": "PASS",
+   "title": "A message that crashes every attempt is POISONED after 3 attempts and answered HOLD once, instead of looping forever"
+  },
+  {
+   "id": "B-8",
+   "observed": {
+    "decision": [
+     "RECOVERED"
+    ],
+    "files_on_disk": 1,
+    "listed_at_restart": []
+   },
+   "result": "PASS",
+   "title": "Crash after writing the response while the folder listing still hides it: the restart derives the same canonical name from the ledger, finds the file directly, and writes no second response"
+  },
+  {
+   "id": "B-9",
+   "observed": {
+    "decision": [
+     "EXCEPTION:INVALID_PREEXISTING_RESPONSE"
+    ]
+   },
+   "result": "PASS",
+   "title": "An invalid file at the canonical response name is not trusted and not overwritten: the message is held for the operator, with no second response"
+  },
+  {
+   "id": "B-10",
+   "observed": {
+    "decision": [
+     "EXCEPTION:INVALID_PREEXISTING_RESPONSE"
+    ]
+   },
+   "result": "PASS",
+   "title": "A schema-valid look-alike at the canonical name (right request id and responder, wrong response id, thread, recipient and an impossible date) is not accepted as our response: held, not overwritten"
+  }
+ ],
+ "steps_total": 10,
+ "title": "Duplicate delivery and crash/retry"
+}

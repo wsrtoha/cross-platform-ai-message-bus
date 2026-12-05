@@ -1,0 +1,116 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 0,
+  "PASS": 10
+ },
+ "demo": "C",
+ "expectations_met": 10,
+ "steps": [
+  {
+   "id": "C-1",
+   "observed": {
+    "status": "EXPIRED"
+   },
+   "result": "PASS",
+   "title": "Expired request -> EXPIRED response, the work is not done"
+  },
+  {
+   "id": "C-2",
+   "observed": {
+    "decision": "EXCEPTION:UNPARSEABLE"
+   },
+   "result": "PASS",
+   "title": "Markdown-fenced content (not one JSON object) -> exception, no response (no trustworthy id to answer)"
+  },
+  {
+   "id": "C-3",
+   "observed": {
+    "status": "ERROR",
+    "summary": "MALFORMED: $: missing priority"
+   },
+   "result": "PASS",
+   "title": "Missing required field -> ERROR response naming the schema error; no work"
+  },
+  {
+   "id": "C-4",
+   "observed": {
+    "status": "ERROR"
+   },
+   "result": "PASS",
+   "title": "Non-conforming file name -> ERROR asking for a correctly named resend; no work"
+  },
+  {
+   "id": "C-5",
+   "observed": {
+    "decision": "EXCEPTION:ROUTE_MISMATCH"
+   },
+   "result": "PASS",
+   "title": "Request for charlie found in bravo's inbox -> not processed and not answered by bravo (route mismatch exception)"
+  },
+  {
+   "id": "C-6",
+   "observed": {
+    "decision": "EXCEPTION:OVERSIZED"
+   },
+   "result": "PASS",
+   "title": "File over 64 KiB -> not read at all, exception only"
+  },
+  {
+   "id": "C-7",
+   "observed": {
+    "status": "ERROR"
+   },
+   "result": "PASS",
+   "title": "created_at in the future (clock skew beyond 5 min) -> ERROR; no work"
+  },
+  {
+   "id": "C-8",
+   "observed": {
+    "counts": {
+     "exceptions": 7,
+     "expired_unanswered": 0,
+     "multi_response": 0,
+     "orphan_responses": 4,
+     "overdue_24h": 0,
+     "overdue_4h": 0,
+     "requests": 2,
+     "responses": 6,
+     "thread_mismatch": 0,
+     "unverified_responder": 0
+    },
+    "reasons": [
+     "MALFORMED",
+     "MISNAMED",
+     "OVERSIZED",
+     "ROUTE_MISMATCH",
+     "UNPARSEABLE"
+    ]
+   },
+   "result": "PASS",
+   "title": "Monitor lists the expired request as answered and the unparseable, misnamed, misrouted and oversized files as exceptions"
+  },
+  {
+   "id": "C-9",
+   "observed": {
+    "work_runs": [
+     "MB-20300101-ALPHA-0018"
+    ]
+   },
+   "result": "PASS",
+   "title": "No agent work ran for any of the defective requests"
+  },
+  {
+   "id": "C-10",
+   "observed": {
+    "impossible_date": "ERROR",
+    "next_request": "COMPLETED"
+   },
+   "result": "PASS",
+   "title": "A well-shaped but impossible date (2030-02-30) is answered ERROR, and the valid request behind it in the same session is still answered (one bad file never stops the backlog; the monitor also completes)"
+  }
+ ],
+ "steps_total": 10,
+ "title": "Expiry and malformed envelopes"
+}

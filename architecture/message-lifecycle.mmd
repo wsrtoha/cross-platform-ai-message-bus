@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> Delivered: file written to the addressee's inbox
+  Delivered --> Exception: unparseable / oversized / misrouted
+  Delivered --> Claimed: ledger claim NEW
+  Delivered --> Duplicate: same id, same content, already DONE
+  Delivered --> Conflict: same id, different content
+  Claimed --> Responded: response file written
+  Claimed --> Claimed: crash, lease expires, RECLAIMED (attempts + 1)
+  Claimed --> Poisoned: 3 failed attempts
+  Poisoned --> Responded: one HOLD response
+  Responded --> Done: ledger records outcome
+  Responded --> Done: restart finds the response (RECOVERED)
+  Done --> [*]
+  Exception --> [*]: reported by the monitor; a person decides
+  Duplicate --> [*]: no work, no second response
+  Conflict --> [*]: exception for the operator

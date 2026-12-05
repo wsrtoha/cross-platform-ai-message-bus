@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "message_id": "MB-20300101-ALPHA-0001",
+  "thread_id": "THREAD-DEMO-A",
+  "in_reply_to": null,
+  "created_at": "2030-01-01T08:00:00Z",
+  "expires_at": "2030-01-02T08:00:00Z",
+  "sender": "alpha",
+  "recipient": "bravo",
+  "type": "RESEARCH_REQUEST",
+  "priority": "NORMAL",
+  "subject": "KNOWLEDGE REQUEST: retry limit of the synthetic poller",
+  "request": "What retry limit does the synthetic poller use, and since which version?",
+  "job_context": null,
+  "source_links": [],
+  "allowed_actions": [
+    "READ_ONLY",
+    "REPORT"
+  ],
+  "external_actions_authorized": false
+}

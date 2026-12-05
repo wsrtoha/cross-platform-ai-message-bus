@@ -1,0 +1,54 @@
+{
+ "_comment": "Synthetic knowledge for the demonstrations. Sources are bus:// links inside the local test folder; precedence: higher wins; as_of breaks ties (newer wins).",
+ "bravo": {
+  "poller-retry": {
+   "facts": [
+    {
+     "claim": "retry limit is 3 attempts",
+     "value": 3,
+     "source": "bus://sources/bravo/poller-spec-v2.md",
+     "as_of": "2030-01-01",
+     "precedence": 3,
+     "maturity": "LIVE"
+    }
+   ]
+  },
+  "poller-backoff": {
+   "facts": [
+    {
+     "claim": "backoff is 60 s doubling to 15 min",
+     "value": "60s-x2-15m",
+     "source": "bus://sources/bravo/poller-spec-v2.md",
+     "as_of": "2030-01-01",
+     "precedence": 3,
+     "maturity": "LIVE"
+    },
+    {
+     "claim": "backoff is a fixed 5 min",
+     "value": "5m-fixed",
+     "source": "bus://sources/bravo/old-runbook.md",
+     "as_of": "2029-11-02",
+     "precedence": 1,
+     "maturity": "DESIGNED"
+    }
+   ]
+  },
+  "charlie-private": {
+   "unavailable": "bus://sources/charlie/private-notes.md"
+  }
+ },
+ "delta": {
+  "poller-retry": {
+   "facts": [
+    {
+     "claim": "retry limit is 3 attempts",
+     "value": 3,
+     "source": "bus://sources/delta/ops-notes.md",
+     "as_of": "2030-01-01",
+     "precedence": 2,
+     "maturity": "PARTIAL"
+    }
+   ]
+  }
+ }
+}

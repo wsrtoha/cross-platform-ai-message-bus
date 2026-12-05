@@ -1,0 +1,111 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 1,
+  "PASS": 5
+ },
+ "demo": "F",
+ "expectations_met": 6,
+ "steps": [
+  {
+   "id": "F-1",
+   "observed": {
+    "first_session": [],
+    "second_session": [
+     [
+      "20300101T080000Z__alpha__TO_bravo__MB-20300101-ALPHA-0042.json",
+      "COMPLETED"
+     ]
+    ]
+   },
+   "result": "PASS",
+   "title": "Listing lag: a file not yet visible is simply picked up by the next session (no loss, no duplicate)"
+  },
+  {
+   "id": "F-2",
+   "observed": {
+    "overdue": [
+     {
+      "age_h": 5.1,
+      "band": "4h",
+      "message_id": "MB-20300101-ALPHA-0040",
+      "recipient": "delta",
+      "suggested_action_id": "MB-RMD-MB-20300101-ALPHA-0040-1"
+     },
+     {
+      "age_h": 5.1,
+      "band": "4h",
+      "message_id": "MB-20300101-ALPHA-0041",
+      "recipient": "delta",
+      "suggested_action_id": "MB-RMD-MB-20300101-ALPHA-0041-1"
+     }
+    ]
+   },
+   "result": "PASS",
+   "title": "After 5 h with delta inactive, the monitor reports both delta requests overdue (4 h band) with a suggested reminder id; it sends nothing itself"
+  },
+  {
+   "id": "F-3",
+   "observed": {
+    "counts": {
+     "exceptions": 0,
+     "expired_unanswered": 1,
+     "multi_response": 0,
+     "orphan_responses": 0,
+     "overdue_24h": 1,
+     "overdue_4h": 0,
+     "requests": 3,
+     "responses": 1,
+     "thread_mismatch": 0,
+     "unverified_responder": 0
+    }
+   },
+   "result": "PASS",
+   "title": "After 25 h: the 48 h request is overdue in the 24 h band; the 6 h request is now expired and unanswered"
+  },
+  {
+   "id": "F-4",
+   "observed": {
+    "statuses": [
+     "COMPLETED",
+     "EXPIRED"
+    ],
+    "work_runs": [
+     "MB-20300101-ALPHA-0040"
+    ]
+   },
+   "result": "PASS",
+   "title": "delta's next session clears the backlog in order: the still-valid request is answered, the expired one gets EXPIRED without work"
+  },
+  {
+   "id": "F-5",
+   "observed": {
+    "counts": {
+     "exceptions": 0,
+     "expired_unanswered": 0,
+     "multi_response": 0,
+     "orphan_responses": 0,
+     "overdue_24h": 0,
+     "overdue_4h": 0,
+     "requests": 3,
+     "responses": 3,
+     "thread_mismatch": 0,
+     "unverified_responder": 0
+    }
+   },
+   "result": "PASS",
+   "title": "Monitor after recovery: nothing overdue, nothing expired-unanswered"
+  },
+  {
+   "id": "F-6",
+   "observed": {
+    "note": "delta answered 25 h after the request because no session ran earlier"
+   },
+   "result": "LIMITATION",
+   "title": "LIMITATION: response time is bounded by the recipient's own sessions, not by how often the monitor polls; a polling interval is not a response SLA"
+  }
+ ],
+ "steps_total": 6,
+ "title": "Delayed agent and recovery"
+}

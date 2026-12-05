@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "busref/contracts/request.v1.schema.json",
+  "title": "Bus request, schema 1.0",
+  "description": "One JSON object per file. Field set mirrors the request template of the operator's live bus; identities and links are synthetic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "message_id",
+    "thread_id",
+    "in_reply_to",
+    "created_at",
+    "expires_at",
+    "sender",
+    "recipient",
+    "type",
+    "priority",
+    "subject",
+    "request",
+    "job_context",
+    "source_links",
+    "allowed_actions",
+    "external_actions_authorized"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^MB-[0-9]{8}-[A-Z0-9-]{1,40}$",
+      "maxLength": 60
+    },
+    "thread_id": {
+      "type": "string",
+      "pattern": "^THREAD-[A-Z0-9-]{1,40}$"
+    },
+    "in_reply_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 60
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "expires_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "sender": {
+      "type": "string",
+      "enum": [
+        "alpha",
+        "bravo",
+        "charlie",
+        "delta",
+        "owner"
+      ]
+    },
+    "recipient": {
+      "type": "string",
+      "enum": [
+        "alpha",
+        "bravo",
+        "charlie",
+        "delta",
+        "owner"
+      ]
+    },
+    "type": {
+      "enum": [
+        "RESEARCH_REQUEST",
+        "REVIEW_REQUEST",
+        "CONTEXT_TRANSFER"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "LOW",
+        "NORMAL",
+        "HIGH"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "job_context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source_links": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^bus://[a-z0-9_./-]{1,200}$"
+      }
+    },
+    "allowed_actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          "READ_ONLY",
+          "REPORT"
+        ]
+      }
+    },
+    "external_actions_authorized": {
+      "const": false
+    }
+  }
+}

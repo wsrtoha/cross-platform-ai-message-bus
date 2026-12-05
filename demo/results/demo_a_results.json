@@ -1,0 +1,91 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 1,
+  "PASS": 6
+ },
+ "demo": "A",
+ "expectations_met": 7,
+ "steps": [
+  {
+   "id": "A-1",
+   "observed": {
+    "file": "20300101T080000Z__alpha__TO_bravo__MB-20300101-ALPHA-0001.json"
+   },
+   "result": "PASS",
+   "title": "Request placed in the recipient's inbox under the conventional file name"
+  },
+  {
+   "id": "A-2",
+   "observed": {
+    "response": null
+   },
+   "result": "PASS",
+   "title": "Before the recipient runs a session, there is no response: a file landing in an inbox does not activate the agent"
+  },
+  {
+   "id": "A-3",
+   "observed": {
+    "status": "COMPLETED",
+    "summary": "retry limit is 3 attempts (per bus://sources/bravo/poller-spec-v2.md, highest precedence)",
+    "thread": "THREAD-DEMO-A"
+   },
+   "result": "PASS",
+   "title": "After bravo's session: exactly one response, correlated by in_reply_to, same thread, addressed back to the requester"
+  },
+  {
+   "id": "A-4",
+   "observed": {
+    "findings": [
+     {
+      "as_of": "2030-01-01",
+      "claim": "retry limit is 3 attempts",
+      "maturity": "LIVE",
+      "source": "bus://sources/bravo/poller-spec-v2.md"
+     }
+    ]
+   },
+   "result": "PASS",
+   "title": "The answer carries its source, as-of date and maturity"
+  },
+  {
+   "id": "A-5",
+   "observed": {
+    "counts": {
+     "exceptions": 0,
+     "expired_unanswered": 0,
+     "multi_response": 1,
+     "orphan_responses": 1,
+     "overdue_24h": 0,
+     "overdue_4h": 0,
+     "requests": 1,
+     "responses": 3,
+     "thread_mismatch": 0,
+     "unverified_responder": 1
+    }
+   },
+   "result": "PASS",
+   "title": "Monitor flags a second response from a non-addressee (unverified responder, multi-response) and an orphan response; it changes nothing"
+  },
+  {
+   "id": "A-6",
+   "observed": {
+    "naive_lookup_responder": "charlie",
+    "naive_summary": "Retry limit is 9."
+   },
+   "result": "LIMITATION",
+   "title": "LIMITATION: names are labels, not authentication; a back-dated answer from a non-addressee sorts first, so a lookup by in_reply_to alone returns the wrong party"
+  },
+  {
+   "id": "A-7",
+   "observed": {
+    "responder": "bravo"
+   },
+   "result": "PASS",
+   "title": "Correlation that also requires responder == addressee returns bravo's answer"
+  }
+ ],
+ "steps_total": 7,
+ "title": "Request/response correlation"
+}

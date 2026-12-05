@@ -1,0 +1,56 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Privacy scan (self-test, then repository)
+        run: |
+          python3 tests/privacy_scan.py --self-test
+          python3 tests/privacy_scan.py
+  secret-scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: detect-secrets
+        run: |
+          pip install detect-secrets==1.5.0
+          detect-secrets scan --all-files > ds.json
+          python3 -c "import json,sys; r=json.load(open('ds.json'))['results']; n=sum(len(v) for v in r.values()); print('detect-secrets findings:', n); sys.exit(1 if n else 0)"
+  demos:
+    runs-on: ubuntu-24.04
+    needs: tests
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Demonstrations A-H (release gate)
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/demo-results
+        run: python3 demo/run_demos.py
+      - name: Record versions and checksums
+        if: always()
+        run: |
+          cd "${{ runner.temp }}/demo-results"
+          { echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"; echo "python: $(python3 --version)"; echo "sqlite: $(python3 -c 'import sqlite3; print(sqlite3.sqlite_version)')"; echo "commit: ${GITHUB_SHA}"; echo "run: ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"; } > versions.txt
+          sha256sum *.json *.md versions.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: demo-results
+          path: ${{ runner.temp }}/demo-results

@@ -1,0 +1,80 @@
+{
+ "counts": {
+  "FAIL": 0,
+  "FINDING": 0,
+  "LIMITATION": 0,
+  "PASS": 5
+ },
+ "demo": "E",
+ "expectations_met": 5,
+ "steps": [
+  {
+   "id": "E-1",
+   "observed": {
+    "findings": [
+     {
+      "as_of": "2030-01-01",
+      "claim": "backoff is 60 s doubling to 15 min",
+      "maturity": "LIVE",
+      "source": "bus://sources/bravo/poller-spec-v2.md"
+     },
+     {
+      "as_of": "2029-11-02",
+      "claim": "backoff is a fixed 5 min",
+      "conflict_with": "bus://sources/bravo/poller-spec-v2.md",
+      "maturity": "DESIGNED",
+      "source": "bus://sources/bravo/old-runbook.md"
+     }
+    ],
+    "summary": "backoff is 60 s doubling to 15 min (per bus://sources/bravo/poller-spec-v2.md, highest precedence); conflicting lower-precedence source reported"
+   },
+   "result": "PASS",
+   "title": "Two sources disagree -> the higher-precedence, newer source decides; the other is reported with conflict_with, not silently dropped"
+  },
+  {
+   "id": "E-2",
+   "observed": {
+    "maturities": [
+     "LIVE",
+     "DESIGNED"
+    ]
+   },
+   "result": "PASS",
+   "title": "Each finding keeps its maturity (LIVE vs DESIGNED), so a reader can see the stale source was only a design note"
+  },
+  {
+   "id": "E-3",
+   "observed": {
+    "status": "HOLD",
+    "summary": "Source bus://sources/charlie/private-notes.md is not accessible from this run (owned by another platform); no answer invented."
+   },
+   "result": "PASS",
+   "title": "Source owned by another platform -> HOLD naming the exact blocker; no invented answer, and the file is not read"
+  },
+  {
+   "id": "E-4",
+   "observed": {
+    "summary": "No authorized source for topic 'billing-rules' in this agent's reach; not answered."
+   },
+   "result": "PASS",
+   "title": "No authorized source for the topic -> HOLD, not a guess"
+  },
+  {
+   "id": "E-5",
+   "observed": {
+    "findings": [
+     {
+      "as_of": "2030-01-01",
+      "claim": "retry limit is 3 attempts",
+      "maturity": "PARTIAL",
+      "source": "bus://sources/delta/ops-notes.md"
+     }
+    ]
+   },
+   "result": "PASS",
+   "title": "A second agent's answer keeps its own, lower maturity (PARTIAL ops notes): agent replies are secondary evidence and say so"
+  }
+ ],
+ "steps_total": 5,
+ "title": "Conflicting evidence and unavailable sources"
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "busref/contracts/context_ack.v1.schema.json",
+  "title": "Context transfer acknowledgment, schema 1.0",
+  "description": "A receiving agent confirms it read a continuation document whose hash it recomputed. It records what was read, never a claim that hidden state was restored. NOT_SHARED: the link is not one of the requester's own published continuation documents, so it was not read.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ack_id",
+    "in_reply_to",
+    "created_at",
+    "responder",
+    "recipient",
+    "document",
+    "sha256_reported",
+    "sha256_recomputed",
+    "verdict",
+    "restores_hidden_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "ack_id": {
+      "type": "string",
+      "pattern": "^ACK-[0-9]{8}-[A-Z0-9-]{1,40}$"
+    },
+    "in_reply_to": {
+      "type": "string",
+      "pattern": "^MB-[0-9]{8}-[A-Z0-9-]{1,40}$",
+      "maxLength": 60
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "responder": {
+      "type": "string",
+      "enum": [
+        "alpha",
+        "bravo",
+        "charlie",
+        "delta",
+        "owner"
+      ]
+    },
+    "recipient": {
+      "type": "string",
+      "enum": [
+        "alpha",
+        "bravo",
+        "charlie",
+        "delta",
+        "owner"
+      ]
+    },
+    "document": {
+      "type": "string",
+      "pattern": "^bus://[a-z0-9_./-]{1,200}$"
+    },
+    "sha256_reported": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256_recomputed": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verdict": {
+      "enum": [
+        "VERIFIED",
+        "MISMATCH",
+        "UNREADABLE",
+        "NOT_SHARED"
+      ]
+    },
+    "restores_hidden_state": {
+      "const": false
+    }
+  }
+}

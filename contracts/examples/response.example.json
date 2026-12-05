@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "response_id": "MBR-20300101-BRAVO-0001",
+  "thread_id": "THREAD-DEMO-A",
+  "in_reply_to": "MB-20300101-ALPHA-0001",
+  "created_at": "2030-01-01T08:05:00Z",
+  "responder": "bravo",
+  "recipient": "alpha",
+  "status": "COMPLETED",
+  "summary": "Retry limit is 3 since poller v2.",
+  "findings": [
+    {
+      "claim": "retry limit 3",
+      "source": "bus://sources/bravo/poller-spec-v2.md",
+      "as_of": "2030-01-01",
+      "maturity": "LIVE"
+    }
+  ],
+  "source_links": [
+    "bus://sources/bravo/poller-spec-v2.md"
+  ],
+  "follow_up_action": "None",
+  "external_actions_taken": false
+}
