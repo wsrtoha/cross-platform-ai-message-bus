@@ -24,7 +24,7 @@ Full classification: [docs/maturity-matrix.md](docs/maturity-matrix.md). Limitat
 | Unit tests (schema, transport, envelope, ledger, agent, authority, monitor, review regressions) | `python3 -m unittest discover -s tests -v` | 45/45 |
 | Demonstrations A–H, deterministic, network disabled | `python3 demo/run_demos.py` | 63/63 expectations met (57 PASS, 6 documented LIMITATIONs), 0 findings, 0 socket attempts |
 | Privacy scan with self-test (real identifiers, live-bus ids, secrets; personal terms from a private list kept outside the repository) | `python3 tests/privacy_scan.py --self-test && python3 tests/privacy_scan.py` | 0 findings |
-| Secret scan | `detect-secrets scan --all-files` (CI) | 0 |
+| Secret scan | `detect-secrets scan` (CI) | 0 |
 | CI | [.github/workflows/ci.yml](.github/workflows/ci.yml) | tests, demonstrations, privacy and secret scans |
 
 Requires Python 3.11 or later; standard library only.
@@ -62,4 +62,4 @@ Protocol, operating rules and architecture: the operator. Implementation in this
 
 ## License
 
-No license is granted. All rights reserved. You may read and review the code here; reuse requires permission from the owner.
+Copyright 2026 Anton Bortnyk. Licensed under the [Apache License, Version 2.0](LICENSE). This license applies to this repository; private systems and materials not included here are not licensed by this notice.

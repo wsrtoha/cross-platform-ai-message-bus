@@ -188,7 +188,7 @@ def demo_b():
     b5.run_session()
     r.step("B-5", "While the dead session's lease is valid a second session does not touch the message (BUSY); after it expires the message is reclaimed",
            busy and list(dict(busy).values()) == ["BUSY"] and b5.ledger.row(req3["message_id"])["attempts"] == 2, {"second_session": busy, "attempts": b5.ledger.row(req3["message_id"])["attempts"]})
-    r.step("B-6", "LIMITATION (at-least-once work, exactly-once response): a crash between doing the work and writing the response runs the work twice; safe only because agent work is read-only – anything with an effect goes through the executor (Demo H)",
+    r.step("B-6", "LIMITATION (at-least-once work, at most one canonical response): a crash between doing the work and writing the response runs the work twice; safe only because agent work is read-only – anything with an effect goes through the executor (Demo H)",
            len(b4.work_runs) + len(b5.work_runs) == 2 and len(responses_to(t, req3["message_id"])) == 1,
            {"work_runs_total": len(b4.work_runs) + len(b5.work_runs), "responses": len(responses_to(t, req3["message_id"]))}, limitation=True)
     # a message that keeps crashing is poisoned after MAX_ATTEMPTS

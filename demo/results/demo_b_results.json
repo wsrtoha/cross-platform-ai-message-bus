@@ -81,7 +81,7 @@
     "work_runs_total": 2
    },
    "result": "LIMITATION",
-   "title": "LIMITATION (at-least-once work, exactly-once response): a crash between doing the work and writing the response runs the work twice; safe only because agent work is read-only \u2013 anything with an effect goes through the executor (Demo H)"
+   "title": "LIMITATION (at-least-once work, at most one canonical response): a crash between doing the work and writing the response runs the work twice; safe only because agent work is read-only \u2013 anything with an effect goes through the executor (Demo H)"
   },
   {
    "id": "B-7",

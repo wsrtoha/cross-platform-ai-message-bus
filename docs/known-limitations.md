@@ -2,7 +2,7 @@
 
 1. **Names are labels, not identities.** No message is signed. Anyone who can write to a folder can claim any sender name. Mitigations here: folder routing, responder checks during correlation (Demo A-6/A-7), and the rule that no message can authorize anything. Signing is out of scope.
 2. **The text screen is best effort.** It labels obvious escalation attempts BLOCKED; politely worded requests pass it (Demo D-6). The real control is capability separation: agents have no executor.
-3. **At-least-once work, exactly-once response.** A crash after the work and before the response re-runs the work (Demo B-6). Safe because agent work is read-only; anything with an effect must go through the executor.
+3. **At-least-once work, at most one canonical response.** A crash after the work and before the response re-runs the work (Demo B-6). Safe because agent work is read-only; anything with an effect must go through the executor.
 4. **Duplicates are recorded, not answered.** The live rules ask to "reply with an already-processed reference" on a repeated delivery. This reference keeps one canonical response per message id and records the duplicate only as a ledger event, because extra responses show up as multi-response noise. This is a documented deviation of the reference from the live protocol, confirmed by the operator on 2026-12-04; the live protocol itself is not changed.
 5. **Per-agent ledgers.** Each agent's ledger is local to that agent. Two different agents answering the same message are not prevented; the monitor reports it (multi-response, unverified responder).
 6. **Clock assumptions.** Five minutes of skew is tolerated; larger skew makes valid messages look like they come from the future (Demo C-7).
