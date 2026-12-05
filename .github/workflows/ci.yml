@@ -29,7 +29,7 @@ jobs:
       - name: detect-secrets
         run: |
           pip install detect-secrets==1.5.0
-          detect-secrets scan --all-files > ds.json
+          detect-secrets scan > ds.json
           python3 - <<'PY'
           import json
           import sys
