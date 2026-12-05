@@ -30,7 +30,22 @@ jobs:
         run: |
           pip install detect-secrets==1.5.0
           detect-secrets scan --all-files > ds.json
-          python3 -c "import json,sys; r=json.load(open('ds.json'))['results']; n=sum(len(v) for v in r.values()); print('detect-secrets findings:', n); sys.exit(1 if n else 0)"
+          python3 - <<'PY'
+          import json
+          import sys
+          with open("ds.json", encoding="utf-8") as f:
+              results = json.load(f)["results"]
+          count = sum(len(v) for v in results.values())
+          print("detect-secrets findings:", count)
+          for filename, findings in sorted(results.items()):
+              for finding in findings:
+                  print(json.dumps({
+                      "file": filename,
+                      "line": finding.get("line_number"),
+                      "detector": finding.get("type")
+                  }))
+          sys.exit(1 if count else 0)
+          PY
   demos:
     runs-on: ubuntu-24.04
     needs: tests
