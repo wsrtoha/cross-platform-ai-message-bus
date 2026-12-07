@@ -14,6 +14,6 @@ The live monitor is a self-hosted n8n workflow; its sanitized export is publishe
 | Renames, moves, deletions after first sighting | Not reflected | Recomputed on every report |
 | Responses | Grouped by in_reply_to; multi-response flagged | Same, plus responder must equal the addressee (Demo A-5) |
 | Actions | None: never moves, answers, resends or notifies. Archive step is dry-run; notification step disabled pending its test | None |
-| Retired agents | Hard-coded exclusion | Not modelled |
+| Retired agents | Hard-coded exclusion | Not modeled |
 
 **What the comparison shows.** The live design is deliberately cheap and safe: metadata only, read-only, idempotent. Its blind spots (no body or expiry checks, first-sighting ledger, silent id reuse) are the reason the reference moves validation into each agent's read path and gives each agent its own ledger. These are design proposals tested here, not changes made to the live system.

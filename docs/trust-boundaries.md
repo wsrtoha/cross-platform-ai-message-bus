@@ -8,7 +8,7 @@ Gates, in order, before the request text is used: size limit (64 KiB, not read b
 
 `AgentView` is a cooperative reference API that states and tests these capabilities; it is not a sandbox (known limitation 14).
 
-**Context transfer** reads only the requester's own published continuation document (`bus://continuation/<sender>-continuation-v<N>.md`). Any other link, including the requester's own private sources, another agent's sources and traversal attempts, is refused unread with verdict NOT_SHARED (Demo G-6); a continuation-named symbolic link is refused by the transport (Demo G-7).
+**Context transfer** reads only the requester's own published continuation document (`bus://continuation/<sender>-continuation-v<N>.md`). Any other link, including the requester's own private sources, another agent's sources and traversal attempts, is refused unread with verdict NOT_SHARED (Demo G-6). The transport refuses a continuation-named symbolic link (Demo G-7).
 
 **Execution authority** lives outside the bus. The executor accepts an approval only if it comes from the owner's approval channel, carries a valid HMAC of the owner key, names the SHA-256 of the exact proposal, is unexpired and has not been used. An "approval" written to the bus is ignored because of where it came from (Demo H-3).
 

@@ -1,6 +1,6 @@
 # Cross-Platform AI Message Bus – reference implementation
 
-AI assistants from different vendors cannot call each other. In the operator's personal setup they coordinate through a shared cloud-drive folder: each request or answer is one immutable JSON file, written once and never edited; each assistant reads its own inbox when one of its sessions runs; a read-only n8n monitor reports what is overdue or malformed. This repository is a **local, synthetic reference implementation** of that protocol: the same envelope, the same rules, made testable.
+AI assistants from different vendors cannot call each other. In the operator's personal setup they coordinate through a shared cloud-drive folder. Each request or answer is one immutable JSON file, written once and never edited. Each assistant reads its own inbox when one of its sessions runs, and a read-only n8n monitor reports what is overdue or malformed. This repository is a **local, synthetic reference implementation** of that protocol: the same envelope, the same rules, made testable.
 
 It is not a product, not a hosted service and not a copy of the live system. Identities (`alpha`, `bravo`, `charlie`, `delta`, `owner`), folders and content are invented. Nothing here calls a network service.
 
@@ -59,7 +59,7 @@ Source: [`architecture/bus-architecture.mmd`](architecture/bus-architecture.mmd)
 | Envelope | Request/response schema 1.0 as written templates and naming rules; not enforced at write time, so non-conforming files occur | Same fields, enforced on read (`contracts/`, `busref/envelope.py`) |
 | Monitor | Self-hosted n8n workflow: metadata-only folder scan every 15 minutes, first-sighting ledger in PostgreSQL, file-name validation, hourly health report (overdue, misnamed, orphan and multi-response files); never moves, answers or notifies | Reference monitor with the same categories plus envelope and expiry checks (`busref/monitor.py`); comparison in [docs/live-monitor-comparison.md](docs/live-monitor-comparison.md) |
 | Duplicate handling | Monitor: idempotent first-sighting ledger (insert-if-absent on a message-id key). Agents: a written rule ("do not execute twice") | Durable per-agent SQLite ledger with claims, leases and crash recovery (`busref/ledger.py`) |
-| Agent activation | Only within each assistant's own sessions or scheduled runs; a file does not wake an agent | Modelled explicitly: nothing happens until `run_session()` |
+| Agent activation | Only within each assistant's own sessions or scheduled runs; a file does not wake an agent | Modeled explicitly: nothing happens until `run_session()` |
 | Execution authority | Policy: bus messages are data; no external action because of a message | Executor that accepts only owner approvals bound to the proposal hash (`busref/authority.py`) |
 
 Full classification: [docs/maturity-matrix.md](docs/maturity-matrix.md). Limitations: [docs/known-limitations.md](docs/known-limitations.md).
@@ -91,9 +91,9 @@ Requires Python 3.11 or later; standard library only.
 
 Results: [demo/results/](demo/results/).
 
-## Found by independent review
+## Found by second-provider review
 
-Version 0.1 passed all of its own tests. An independent review by a second AI provider then reproduced two defects that the author's tests had missed: an impossible calendar date (`2030-02-30`) aborted a whole agent session, and a context transfer could make an agent read and "verify" another agent's private source. Both were reproduced on v0.1.2, fixed in v0.2.0 with route-scoped agent capabilities and per-file error isolation, and are now covered by regression tests and Demo steps C-10 and G-6. A second review round found that crash recovery accepted any schema-valid response with the right request id and responder; v0.2.1 accepts only the exact response the agent would have written (Demo B-10). The same review led to canonical response names that survive listing lag, an explicit at-most-once guarantee for executor effects, pinned CI actions, and moving the personal-term privacy list out of the public repository. Details: [docs/review-history.md](docs/review-history.md).
+Version 0.1 passed all of its own tests. A review by a second AI provider then reproduced two defects the author's tests had missed: an impossible calendar date (`2030-02-30`) aborted a whole agent session, and a context transfer could make an agent read and "verify" another agent's private source. Both were reproduced on v0.1.2, fixed in v0.2.0 with route-scoped agent capabilities and per-file error isolation, and are now covered by regression tests and Demo steps C-10 and G-6. A second review round found that crash recovery accepted any schema-valid response with the right request id and responder; v0.2.1 accepts only the exact response the agent would have written (Demo B-10). The same review also led to canonical response names that survive listing lag, an explicit at-most-once guarantee for executor effects, pinned CI actions, and a move of the personal-term privacy list out of the public repository. Details: [docs/review-history.md](docs/review-history.md).
 
 ## Design in five rules
 
@@ -105,7 +105,7 @@ Version 0.1 passed all of its own tests. An independent review by a second AI pr
 
 ## Ownership
 
-Protocol, operating rules and architecture: the operator. Implementation in this repository: AI-assisted (Claude), with second-provider review (ChatGPT). Contracts: [docs/contracts.md](docs/contracts.md). Recovery behaviour: [docs/failure-recovery.md](docs/failure-recovery.md). Evidence and provenance: [docs/evidence-provenance.md](docs/evidence-provenance.md).
+Protocol, operating rules and architecture: the operator. Implementation in this repository: AI-assisted (Claude), with second-provider review (ChatGPT). Contracts: [docs/contracts.md](docs/contracts.md). Recovery behavior: [docs/failure-recovery.md](docs/failure-recovery.md). Evidence and provenance: [docs/evidence-provenance.md](docs/evidence-provenance.md).
 
 ## License
 

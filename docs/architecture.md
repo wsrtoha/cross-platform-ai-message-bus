@@ -4,7 +4,7 @@ Diagrams: [bus architecture](../architecture/bus-architecture.mmd), [trust bound
 
 | Module | Responsibility |
 |---|---|
-| `busref/transport.py` | Append-only folder store: write once, list (with modelled lag), read; no move or delete API; refuses symbolic links and traversal. `AgentView`: the route-scoped handle each agent gets |
+| `busref/transport.py` | Append-only folder store: write once, list (with modeled lag), read; no move or delete API; refuses symbolic links and traversal. `AgentView`: the route-scoped handle each agent gets |
 | `busref/schema.py` | Minimal JSON Schema subset validator; raises on unsupported keywords |
 | `busref/envelope.py` | Ordered envelope gates and file-name conventions |
 | `busref/ledger.py` | SQLite ledger per agent: deliveries, claims with leases, outcomes, event log |
