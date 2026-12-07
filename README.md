@@ -4,6 +4,53 @@ AI assistants from different vendors cannot call each other. In the operator's p
 
 It is not a product, not a hosted service and not a copy of the live system. Identities (`alpha`, `bravo`, `charlie`, `delta`, `owner`), folders and content are invented. Nothing here calls a network service.
 
+## Architecture
+
+```mermaid
+%% Adapted for README rendering: ',color:#1b1b1b' added to the three classDef lines so labels stay
+%% readable on the light fills in dark mode. Otherwise identical to architecture/bus-architecture.mmd.
+flowchart LR
+  classDef live fill:#e8f5e9,stroke:#2e7d32,color:#1b1b1b;
+  classDef ref fill:#e3f2fd,stroke:#1565c0,color:#1b1b1b;
+  classDef none fill:#fafafa,stroke:#9e9e9e,stroke-dasharray: 4 3,color:#1b1b1b;
+
+  subgraph Agents["AI assistants on separate platforms (each runs only in its own sessions)"]
+    A[alpha]:::ref
+    B[bravo]:::ref
+    C[charlie]:::ref
+    D[delta]:::ref
+  end
+
+  subgraph Drive["Shared folder (append-only files)"]
+    IA[(inbox/alpha)]:::ref
+    IB[(inbox/bravo)]:::ref
+    R[(responses)]:::ref
+    K[(acks)]:::ref
+    CT[(continuation)]:::ref
+  end
+
+  A -- "request file" --> IB
+  B -- "reads own inbox in a session" --> IB
+  B -- "one response per message id" --> R
+  A -- "correlates by in_reply_to + responder" --> R
+  A -- "publishes versioned continuation" --> CT
+  B -- "hash-verified ACK" --> K
+
+  L[(per-agent SQLite ledger: dedupe, claims, leases, events)]:::ref
+  B --- L
+
+  M[Read-only health monitor: overdue, expired, misnamed, orphan, multi-response]:::ref
+  M -. "lists and reads, never moves or edits" .-> Drive
+  M -- "suggested action ids for a person or an agent session" --> O((operator))
+
+  X[Executor: runs a proposal only with an owner approval bound to its hash]:::ref
+  AP[(owner approval channel, outside the bus)]:::ref
+  O -- approves --> AP --> X
+  Drive -. "no path" .-x X
+```
+
+Source: [`architecture/bus-architecture.mmd`](architecture/bus-architecture.mmd).
+
 ## What is live and what is reference
 
 | | Live system (operator's own use) | This repository |
