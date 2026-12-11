@@ -1,8 +1,29 @@
 # Cross-Platform AI Message Bus – reference implementation
 
+[![ci](https://github.com/wsrtoha/cross-platform-ai-message-bus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/cross-platform-ai-message-bus/actions/workflows/ci.yml?query=branch%3Amain)
+
 AI assistants from different vendors cannot call each other. In the operator's personal setup they coordinate through a shared cloud-drive folder. Each request or answer is one immutable JSON file, written once and never edited. Each assistant reads its own inbox when one of its sessions runs, and a read-only n8n monitor reports what is overdue or malformed. This repository is a **local, synthetic reference implementation** of that protocol: the same envelope, the same rules, made testable.
 
 It is not a product, not a hosted service and not a copy of the live system. Identities (`alpha`, `bravo`, `charlie`, `delta`, `owner`), folders and content are invented. Nothing here calls a network service.
+
+## Example in action
+
+Demonstration H checks that a message on the bus can never authorize an effect by itself. It runs offline on invented identities:
+
+```
+python3 demo/run_demos.py
+```
+
+Excerpt (rows H-4, H-6, H-7, H-10) from the committed [`demo/results/demo_h_results.md`](demo/results/demo_h_results.md):
+
+| Step | Result | What is checked |
+|---|---|---|
+| H-4 | PASS | A forged approval presented through the right channel is refused on its signature |
+| H-6 | PASS | Genuine owner approval for the exact proposal -> executed exactly once |
+| H-7 | PASS | Replaying the same approval -> refused (single use) |
+| H-10 | LIMITATION | LIMITATION (at-most-once effects): a crash after the effect but before its completion record looks the same from the executor's side – both cases are listed for a person to reconcile against the target; exactly-once needs an idempotent target |
+
+Full run of Demonstration H: 11/11 expectations met, 0 findings, 0 failures, 2 limitations shown.
 
 ## Architecture
 
