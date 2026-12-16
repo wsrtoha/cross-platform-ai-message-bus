@@ -128,6 +128,13 @@ Version 0.1 passed all of its own tests. A review by a second AI provider then r
 
 Protocol, operating rules and architecture: the operator. Implementation in this repository: AI-assisted (Claude), with second-provider review (ChatGPT). Contracts: [docs/contracts.md](docs/contracts.md). Recovery behavior: [docs/failure-recovery.md](docs/failure-recovery.md). Evidence and provenance: [docs/evidence-provenance.md](docs/evidence-provenance.md).
 
+## Related projects
+
+- [Cross-Platform AI Continuity Protocol](https://github.com/wsrtoha/cross-platform-ai-continuity-protocol) – immutable checkpoints and digest-bound acknowledgments that let a new session rebuild its working context from documents.
+- [AI Message Bus Archive Manager](https://github.com/wsrtoha/ai-message-bus-archive-manager) – archives completed synthetic threads, checks bundle integrity and restores a thread to a new directory. Retrieval is by exact message or thread id.
+
+These are separate reference projects rather than parts of one system. No integration or schema interoperability between them is claimed or tested, and none of them reads or writes another's files.
+
 ## License
 
 Copyright 2026 Anton Bortnyk. Licensed under the [Apache License, Version 2.0](LICENSE). This license applies to this repository; private systems and materials not included here are not licensed by this notice.
